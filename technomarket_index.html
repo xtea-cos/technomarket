@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТехноМаркет — Інтернет-магазин електроніки</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & TOKENS ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg:       #0f0f13;
+  --surface:  #17171e;
+  --card:     #1e1e28;
+  --border:   #2a2a38;
+  --accent:   #4f6ef7;
+  --accent2:  #e63f6b;
+  --text:     #e8e8f0;
+  --muted:    #7878a0;
+  --success:  #22c55e;
+  --warning:  #f59e0b;
+  --error:    #ef4444;
+  --radius:   10px;
+  --shadow:   0 4px 24px rgba(0,0,0,.45);
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Mulish', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────────── */
+h1,h2,h3,h4 { font-family: 'Unbounded', sans-serif; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+
+/* ── HEADER ─────────────────────────────────────────────────── */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 100;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px; gap: 20px;
+}
+.logo { font-family: 'Unbounded', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+.logo span { color: var(--accent); }
+
+.search-bar {
+  flex: 1; max-width: 480px;
+  display: flex; border: 1.5px solid var(--border); border-radius: var(--radius);
+  overflow: hidden; background: var(--card);
+}
+.search-bar input {
+  flex: 1; background: none; border: none; outline: none;
+  padding: 8px 14px; color: var(--text); font-family: 'Mulish', sans-serif; font-size: .95rem;
+}
+.search-bar button {
+  background: var(--accent); border: none; padding: 8px 16px;
+  color: #fff; cursor: pointer; font-size: .85rem; font-weight: 600; font-family: 'Mulish', sans-serif;
+  transition: background .2s;
+}
+.search-bar button:hover { background: #3a56d4; }
+
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.btn-icon {
+  position: relative; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 8px 14px; color: var(--text);
+  cursor: pointer; font-size: .85rem; font-family: 'Mulish', sans-serif;
+  transition: border-color .2s;
+}
+.btn-icon:hover { border-color: var(--accent); }
+.badge {
+  position: absolute; top: -6px; right: -6px;
+  background: var(--accent2); color: #fff;
+  border-radius: 50%; width: 18px; height: 18px;
+  font-size: .65rem; display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+}
+
+/* ── NAV ────────────────────────────────────────────────────── */
+nav {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  display: flex; gap: 0;
+}
+.nav-inner a {
+  padding: 12px 20px; color: var(--muted); font-size: .875rem; font-weight: 500;
+  transition: color .2s, border-bottom .2s;
+  border-bottom: 2px solid transparent;
+}
+.nav-inner a:hover, .nav-inner a.active {
+  color: var(--text); border-bottom-color: var(--accent); text-decoration: none;
+}
+
+/* ── HERO ───────────────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  padding: 80px 0;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 70% 50%, rgba(79,110,247,.15) 0%, transparent 60%);
+}
+.hero h1 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-bottom: 16px; }
+.hero h1 span { color: var(--accent); }
+.hero p { font-size: 1.1rem; color: var(--muted); margin-bottom: 32px; }
+.btn-primary {
+  display: inline-block; background: var(--accent); color: #fff;
+  padding: 14px 32px; border-radius: var(--radius); font-weight: 600;
+  font-size: 1rem; border: none; cursor: pointer; font-family: 'Mulish', sans-serif;
+  transition: background .2s, transform .15s;
+}
+.btn-primary:hover { background: #3a56d4; transform: translateY(-1px); text-decoration: none; }
+
+/* ── SECTIONS ───────────────────────────────────────────────── */
+section { padding: 60px 0; }
+.section-title {
+  font-size: 1.4rem; margin-bottom: 32px;
+  display: flex; align-items: center; gap: 12px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── PRODUCT GRID ───────────────────────────────────────────── */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.product-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  transition: border-color .2s, transform .2s;
+  cursor: pointer;
+}
+.product-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.product-img {
+  height: 180px; background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+}
+.product-info { padding: 16px; }
+.product-name { font-weight: 600; font-size: .95rem; margin-bottom: 6px; }
+.product-desc { font-size: .8rem; color: var(--muted); margin-bottom: 12px; line-height: 1.5; }
+.product-price { font-family: 'Unbounded', sans-serif; font-size: 1.1rem; color: var(--accent); }
+.product-old-price { font-size: .8rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; }
+.product-actions { display: flex; gap: 8px; margin-top: 12px; }
+.btn-cart, .btn-wish {
+  flex: 1; padding: 8px; border-radius: 6px; border: 1.5px solid var(--border);
+  background: none; color: var(--text); cursor: pointer; font-size: .8rem;
+  font-family: 'Mulish', sans-serif; font-weight: 600; transition: all .2s;
+}
+.btn-cart { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-cart:hover { background: #3a56d4; }
+.btn-wish:hover { border-color: var(--accent2); color: var(--accent2); }
+
+/* ── CART SIDEBAR ───────────────────────────────────────────── */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.overlay.open { opacity: 1; pointer-events: all; }
+.sidebar {
+  position: fixed; right: 0; top: 0; bottom: 0; width: 380px;
+  background: var(--surface); border-left: 1px solid var(--border);
+  z-index: 201; transform: translateX(100%); transition: transform .3s;
+  display: flex; flex-direction: column;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-header {
+  padding: 20px 24px; border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.sidebar-header h3 { font-size: 1rem; }
+.close-btn {
+  background: none; border: none; color: var(--muted); font-size: 1.4rem;
+  cursor: pointer; line-height: 1;
+}
+.close-btn:hover { color: var(--text); }
+.sidebar-body { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.cart-item {
+  display: flex; gap: 12px; padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-item-icon { font-size: 2rem; width: 48px; text-align: center; }
+.cart-item-info { flex: 1; }
+.cart-item-name { font-size: .9rem; font-weight: 600; margin-bottom: 4px; }
+.cart-item-price { font-size: .85rem; color: var(--accent); }
+.cart-qty {
+  display: flex; align-items: center; gap: 8px; margin-top: 8px;
+}
+.qty-btn {
+  width: 28px; height: 28px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--text); cursor: pointer; font-size: 1rem; font-family: 'Mulish', sans-serif;
+}
+.qty-btn:hover { border-color: var(--accent); }
+.qty-display { min-width: 24px; text-align: center; font-size: .9rem; }
+.cart-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .75rem; margin-top: 4px; }
+.cart-remove:hover { color: var(--error); }
+.sidebar-footer {
+  padding: 20px 24px; border-top: 1px solid var(--border);
+}
+.cart-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 16px; font-size: 1.05rem;
+}
+.cart-total span:last-child { font-family: 'Unbounded', sans-serif; color: var(--accent); }
+.btn-checkout {
+  width: 100%; padding: 14px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'Mulish', sans-serif; transition: background .2s;
+}
+.btn-checkout:hover { background: #3a56d4; }
+.empty-cart { text-align: center; color: var(--muted); padding: 40px 0; }
+.empty-cart .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+.promo-area { margin-bottom: 16px; display: flex; gap: 8px; }
+.promo-area input {
+  flex: 1; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 6px; padding: 8px 12px; color: var(--text);
+  font-family: 'Mulish', sans-serif; font-size: .875rem; outline: none;
+}
+.promo-area input:focus { border-color: var(--accent); }
+.promo-area button {
+  padding: 8px 14px; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 6px; color: var(--text); cursor: pointer; font-size: .85rem;
+  font-family: 'Mulish', sans-serif; font-weight: 600;
+}
+.promo-area button:hover { border-color: var(--accent); }
+.promo-msg { font-size: .8rem; margin-bottom: 8px; }
+.promo-ok { color: var(--success); }
+.promo-err { color: var(--error); }
+
+/* ── WISHLIST ───────────────────────────────────────────────── */
+.wishlist-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+.wishlist-item {
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 16px; display: flex; align-items: center; gap: 12px;
+}
+.wishlist-item-icon { font-size: 2rem; }
+.wishlist-item-info { flex: 1; }
+.wishlist-item-name { font-size: .875rem; font-weight: 600; margin-bottom: 4px; }
+.wishlist-item-price { font-size: .85rem; color: var(--accent); }
+.wishlist-remove { background: none; border: none; color: var(--muted); cursor: pointer; font-size: .8rem; }
+.wishlist-remove:hover { color: var(--error); }
+
+/* ── MODAL ──────────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.75);
+  z-index: 300; display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; width: 100%; max-width: 460px;
+  padding: 36px; margin: 20px;
+  transform: scale(.95); transition: transform .3s;
+}
+.modal-overlay.open .modal { transform: scale(1); }
+.modal h2 { font-size: 1.3rem; margin-bottom: 24px; }
+.modal-tabs {
+  display: flex; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+}
+.modal-tab {
+  padding: 8px 20px; background: none; border: none; color: var(--muted);
+  cursor: pointer; font-size: .9rem; font-family: 'Mulish', sans-serif; font-weight: 600;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: color .2s;
+}
+.modal-tab.active { color: var(--text); border-bottom-color: var(--accent); }
+.form-group { margin-bottom: 18px; }
+.form-group label {
+  display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; font-weight: 500;
+}
+.form-group input, .form-group select {
+  width: 100%; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: var(--radius); padding: 10px 14px; color: var(--text);
+  font-family: 'Mulish', sans-serif; font-size: .9rem; outline: none;
+  transition: border-color .2s;
+}
+.form-group input:focus, .form-group select:focus { border-color: var(--accent); }
+.form-group select { appearance: none; cursor: pointer; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-check { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; }
+.form-check input[type=checkbox] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; }
+.form-check label { font-size: .875rem; color: var(--muted); cursor: pointer; }
+.field-error { font-size: .78rem; color: var(--error); margin-top: 4px; display: none; }
+.input-error { border-color: var(--error) !important; }
+.btn-submit {
+  width: 100%; padding: 12px; background: var(--accent); color: #fff;
+  border: none; border-radius: var(--radius); font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'Mulish', sans-serif; margin-top: 8px;
+  transition: background .2s;
+}
+.btn-submit:hover { background: #3a56d4; }
+.modal-close-top {
+  position: absolute; top: 16px; right: 20px;
+  background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer;
+}
+.modal-close-top:hover { color: var(--text); }
+.modal-wrapper { position: relative; }
+.form-success {
+  display: none; text-align: center; padding: 20px;
+}
+.form-success .success-icon { font-size: 3rem; margin-bottom: 12px; }
+.form-success p { color: var(--muted); font-size: .9rem; }
+
+/* ── SEARCH RESULTS ─────────────────────────────────────────── */
+.search-results {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-top: 20px;
+  display: none;
+}
+.search-results.show { display: block; }
+.search-results-header {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  font-size: .9rem; color: var(--muted);
+}
+.search-result-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 20px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .15s;
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--surface); }
+.search-result-icon { font-size: 1.6rem; }
+.search-result-name { font-size: .9rem; font-weight: 600; }
+.search-result-price { font-size: .85rem; color: var(--accent); }
+.no-results { padding: 24px; text-align: center; color: var(--muted); }
+
+/* ── FILTER BAR ─────────────────────────────────────────────── */
+.filter-bar {
+  display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px;
+  align-items: center;
+}
+.filter-label { font-size: .875rem; color: var(--muted); font-weight: 500; }
+.filter-btn {
+  padding: 6px 16px; border-radius: 20px; border: 1.5px solid var(--border);
+  background: none; color: var(--muted); cursor: pointer; font-size: .8rem;
+  font-family: 'Mulish', sans-serif; font-weight: 600; transition: all .2s;
+}
+.filter-btn:hover, .filter-btn.active {
+  border-color: var(--accent); color: var(--text); background: rgba(79,110,247,.1);
+}
+.sort-select {
+  margin-left: auto; background: var(--card); border: 1.5px solid var(--border);
+  border-radius: 8px; padding: 6px 12px; color: var(--text);
+  font-family: 'Mulish', sans-serif; font-size: .8rem; cursor: pointer; outline: none;
+}
+
+/* ── TOAST ──────────────────────────────────────────────────── */
+.toast-area {
+  position: fixed; bottom: 24px; right: 24px; z-index: 500;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toast {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 12px 20px;
+  font-size: .875rem; min-width: 240px;
+  box-shadow: var(--shadow); display: flex; align-items: center; gap: 10px;
+  animation: slideIn .3s ease;
+}
+.toast.success { border-left: 3px solid var(--success); }
+.toast.error   { border-left: 3px solid var(--error); }
+.toast.info    { border-left: 3px solid var(--accent); }
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+/* ── PAGE SECTIONS ──────────────────────────────────────────── */
+.page-section { display: none; }
+.page-section.active { display: block; }
+
+/* ── CHECKOUT ───────────────────────────────────────────────── */
+.checkout-grid { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+@media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+.checkout-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px;
+}
+.checkout-box h3 { font-size: 1rem; margin-bottom: 20px; }
+.order-summary-item {
+  display: flex; justify-content: space-between;
+  padding: 8px 0; border-bottom: 1px solid var(--border);
+  font-size: .875rem;
+}
+.order-summary-item:last-child { border-bottom: none; font-weight: 700; }
+.discount-applied { color: var(--success); font-size: .8rem; margin-top: 4px; }
+
+/* ── FOOTER ─────────────────────────────────────────────────── */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 48px 0 24px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 32px; margin-bottom: 40px;
+}
+.footer-col h4 { font-size: .875rem; margin-bottom: 16px; }
+.footer-col a {
+  display: block; color: var(--muted); font-size: .8rem;
+  margin-bottom: 8px; transition: color .2s;
+}
+.footer-col a:hover { color: var(--text); text-decoration: none; }
+.footer-bottom {
+  border-top: 1px solid var(--border); padding-top: 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: .8rem; color: var(--muted);
+}
+
+/* ── USER PROFILE ───────────────────────────────────────────── */
+.profile-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 28px; margin-bottom: 20px;
+}
+.profile-box h3 { font-size: 1rem; margin-bottom: 20px; }
+.profile-field {
+  display: flex; justify-content: space-between; padding: 8px 0;
+  border-bottom: 1px solid var(--border); font-size: .875rem;
+}
+.profile-field:last-child { border-bottom: none; }
+.profile-field span:first-child { color: var(--muted); }
+
+/* ── BUG NOTES (hidden — for teacher only) ──────────────────── */
+/* Bug list is documented in README.md */
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────────────── -->
+<header>
+  <div class="container header-inner">
+    <div class="logo">Техно<span>Маркет</span></div>
+
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Пошук товарів..." autocomplete="off">
+      <button onclick="doSearch()">Знайти</button>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openModal('authModal')" id="authBtn">Увійти</button>
+      <button class="btn-icon" onclick="showPage('wishlist')">♡ Обране <span class="badge" id="wishBadge" style="display:none">0</span></button>
+      <button class="btn-icon" onclick="openCart()">🛒 Кошик <span class="badge" id="cartBadge">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ── NAV ────────────────────────────────────────────────────── -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#" class="active" onclick="showPage('home',this)">Головна</a>
+    <a href="#" onclick="showPage('catalog',this)">Каталог</a>
+    <a href="#" onclick="showPage('wishlist',this)">Список бажань</a>
+    <a href="#" onclick="showPage('checkout',this)">Оформлення</a>
+    <a href="#" onclick="showPage('profile',this)">Мій профіль</a>
+  </div>
+</nav>
+
+<!-- ── PAGES ──────────────────────────────────────────────────── -->
+<main>
+
+<!-- HOME -->
+<div id="page-home" class="page-section active">
+  <div class="hero">
+    <div class="container" style="position:relative">
+      <h1>Найкраща <span>електроніка</span><br>за найкращими цінами</h1>
+      <p>Смартфони, ноутбуки, аксесуари — все в одному місці</p>
+      <button class="btn-primary" onclick="showPage('catalog')">Переглянути каталог</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <section>
+      <h2 class="section-title">Популярні товари</h2>
+      <div class="products-grid" id="featuredGrid"></div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Результати пошуку</h2>
+      <div id="searchResultsSection" class="search-results">
+        <div class="search-results-header" id="searchResultsHeader"></div>
+        <div id="searchResultsList"></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CATALOG -->
+<div id="page-catalog" class="page-section">
+  <div class="container">
+    <section>
+      <h2 class="section-title">Каталог товарів</h2>
+      <div class="filter-bar">
+        <span class="filter-label">Категорія:</span>
+        <button class="filter-btn active" onclick="filterProducts('all',this)">Усі</button>
+        <button class="filter-btn" onclick="filterProducts('phone',this)">📱 Смартфони</button>
+        <button class="filter-btn" onclick="filterProducts('laptop',this)">💻 Ноутбуки</button>
+        <button class="filter-btn" onclick="filterProducts('tablet',this)">📟 Планшети</button>
+        <button class="filter-btn" onclick="filterProducts('audio',this)">🎧 Аудіо</button>
+        <button class="filter-btn" onclick="filterProducts('accessory',this)">⌚ Аксесуари</button>
+        <select class="sort-select" id="sortSelect" onchange="sortProducts()">
+          <option value="default">Сортування</option>
+          <option value="price-asc">Ціна: від низької</option>
+          <option value="price-desc">Ціна: від високої</option>
+          <option value="name">За назвою</option>
+        </select>
+      </div>
+      <div class="products-grid" id="catalogGrid"></div>
+    </section>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div id="page-wishlist" class="page-section">
+  <div class="container">
+    <section>
+      <h2 class="section-title">Список бажань</h2>
+      <div id="wishlistContainer">
+        <p style="color:var(--muted)">Ваш список бажань порожній. Додайте товари за допомогою кнопки ♡.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="page-checkout" class="page-section">
+  <div class="container">
+    <section>
+      <h2 class="section-title">Оформлення замовлення</h2>
+      <div class="checkout-grid">
+        <div>
+          <div class="checkout-box" style="margin-bottom:20px">
+            <h3>Контактні дані</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Ім'я</label>
+                <input type="text" id="checkoutName" placeholder="Введіть ім'я">
+              </div>
+              <div class="form-group">
+                <label>Прізвище</label>
+                <input type="text" id="checkoutSurname" placeholder="Введіть прізвище">
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Телефон</label>
+              <input type="tel" id="checkoutPhone" placeholder="+380XXXXXXXXX">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="checkoutEmail" placeholder="email@example.com">
+            </div>
+          </div>
+          <div class="checkout-box">
+            <h3>Доставка</h3>
+            <div class="form-group">
+              <label>Спосіб доставки</label>
+              <select id="deliveryMethod" onchange="updateDelivery()">
+                <option value="">Оберіть спосіб</option>
+                <option value="nova">Нова Пошта</option>
+                <option value="ukr">Укрпошта</option>
+                <option value="pickup">Самовивіз</option>
+              </select>
+            </div>
+            <div class="form-group" id="addressGroup">
+              <label>Місто та відділення</label>
+              <input type="text" id="checkoutAddress" placeholder="Місто, №відділення">
+            </div>
+            <div class="form-group">
+              <label>Оплата</label>
+              <select id="paymentMethod">
+                <option value="card">Карткою онлайн</option>
+                <option value="cash">Накладений платіж</option>
+                <option value="mono">Monobank</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="checkout-box">
+            <h3>Ваше замовлення</h3>
+            <div id="orderSummary"></div>
+            <div class="promo-area" style="margin-top:16px">
+              <input type="text" id="promoInput" placeholder="Промокод">
+              <button onclick="applyPromo()">Застосувати</button>
+            </div>
+            <div id="promoMsg" class="promo-msg"></div>
+            <button class="btn-checkout" onclick="placeOrder()" style="margin-top:8px">Оформити замовлення</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="page-profile" class="page-section">
+  <div class="container">
+    <section>
+      <h2 class="section-title">Мій профіль</h2>
+      <div id="profileContent">
+        <p style="color:var(--muted)">Щоб переглянути профіль, <a href="#" onclick="openModal('authModal')">увійдіть</a> або <a href="#" onclick="openModal('authModal')">зареєструйтеся</a>.</p>
+      </div>
+    </section>
+  </div>
+</div>
+
+</main>
+
+<!-- ── CART SIDEBAR ───────────────────────────────────────────── -->
+<div class="overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="sidebar" id="cartSidebar">
+  <div class="sidebar-header">
+    <h3>🛒 Кошик</h3>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="sidebar-body" id="cartBody"></div>
+  <div class="sidebar-footer">
+    <div class="promo-area">
+      <input type="text" id="cartPromo" placeholder="Промокод">
+      <button onclick="applyCartPromo()">OK</button>
+    </div>
+    <div id="cartPromoMsg" class="promo-msg"></div>
+    <div class="cart-total">
+      <span>Разом:</span>
+      <span id="cartTotal">0 ₴</span>
+    </div>
+    <button class="btn-checkout" onclick="goCheckout()">Оформити замовлення</button>
+  </div>
+</div>
+
+<!-- ── AUTH MODAL ─────────────────────────────────────────────── -->
+<div class="modal-overlay" id="authModal" onclick="closeModalOutside(event,'authModal')">
+  <div class="modal modal-wrapper">
+    <button class="modal-close-top" onclick="closeModal('authModal')">×</button>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchTab('login')">Вхід</button>
+      <button class="modal-tab" onclick="switchTab('register')">Реєстрація</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="email@example.com">
+        <div class="field-error" id="loginEmailErr">Введіть коректний email</div>
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="loginPassword" placeholder="Мінімум 6 символів">
+        <div class="field-error" id="loginPassErr">Пароль має містити мінімум 6 символів</div>
+      </div>
+      <div class="form-check">
+        <input type="checkbox" id="rememberMe">
+        <label for="rememberMe">Запам'ятати мене</label>
+      </div>
+      <button class="btn-submit" onclick="doLogin()">Увійти</button>
+      <p style="text-align:center;margin-top:16px;font-size:.8rem;color:var(--muted)">
+        <a href="#" onclick="alert('Посилання на скидання пароля надіслано на email')">Забули пароль?</a>
+      </p>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" style="display:none">
+      <div class="form-success" id="regSuccess">
+        <div class="success-icon">✅</div>
+        <h3 style="margin-bottom:8px">Реєстрацію завершено!</h3>
+        <p>Ваш акаунт створено. Тепер ви можете увійти.</p>
+      </div>
+      <div id="regFormBody">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Ім'я <span style="color:var(--error)">*</span></label>
+            <input type="text" id="regName" placeholder="Ваше ім'я">
+            <div class="field-error" id="regNameErr">Введіть ім'я</div>
+          </div>
+          <div class="form-group">
+            <label>Прізвище <span style="color:var(--error)">*</span></label>
+            <input type="text" id="regSurname" placeholder="Ваше прізвище">
+            <div class="field-error" id="regSurnameErr">Введіть прізвище</div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email <span style="color:var(--error)">*</span></label>
+          <input type="email" id="regEmail" placeholder="email@example.com">
+          <div class="field-error" id="regEmailErr">Введіть коректний email</div>
+        </div>
+        <div class="form-group">
+          <label>Дата народження</label>
+          <input type="date" id="regBirth" max="2099-12-31">
+          <div class="field-error" id="regBirthErr">Некоректна дата народження</div>
+        </div>
+        <div class="form-group">
+          <label>Пароль <span style="color:var(--error)">*</span></label>
+          <input type="password" id="regPass" placeholder="Мінімум 8 символів" oninput="checkPassStrength()">
+          <div class="field-error" id="regPassErr">Пароль має містити мінімум 8 символів</div>
+          <div id="passStrength" style="font-size:.75rem;margin-top:4px;color:var(--muted)"></div>
+        </div>
+        <div class="form-group">
+          <label>Підтвердіть пароль <span style="color:var(--error)">*</span></label>
+          <input type="password" id="regPassConfirm" placeholder="Повторіть пароль">
+          <div class="field-error" id="regConfirmErr">Паролі не збігаються</div>
+        </div>
+        <div class="form-group">
+          <label>Телефон</label>
+          <input type="tel" id="regPhone" placeholder="+380XXXXXXXXX">
+        </div>
+        <div class="form-check">
+          <input type="checkbox" id="agreeTerms">
+          <label for="agreeTerms">Погоджуюся з <a href="#">умовами використання</a></label>
+        </div>
+        <div class="field-error" id="agreeErr" style="margin-bottom:8px">Потрібно прийняти умови використання</div>
+        <button class="btn-submit" onclick="doRegister()">Зареєструватися</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── TOAST AREA ─────────────────────────────────────────────── -->
+<div class="toast-area" id="toastArea"></div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>ТехноМаркет</h4>
+        <a href="#">Про нас</a>
+        <a href="#">Вакансії</a>
+        <a href="#">Блог</a>
+      </div>
+      <div class="footer-col">
+        <h4>Покупцям</h4>
+        <a href="#">Доставка та оплата</a>
+        <a href="#">Гарантія та повернення</a>
+        <a href="#">Відстеження замовлення</a>
+      </div>
+      <div class="footer-col">
+        <h4>Підтримка</h4>
+        <a href="#">Контакти</a>
+        <a href="#">FAQ</a>
+        <a href="#">Чат з підтримкою</a>
+      </div>
+      <div class="footer-col">
+        <h4>Контакти</h4>
+        <a href="tel:+380800123456">0-800-123-456</a>
+        <a href="mailto:info@technomarket.ua">info@technomarket.ua</a>
+        <a href="#">м. Хмельницький</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 ТехноМаркет. Усі права захищені.</span>
+      <span>Навчальний демо-сайт для QA-тестування</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════
+  JAVASCRIPT
+══════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+
+// ── DATA ──────────────────────────────────────────────────────
+const PRODUCTS = [
+  { id:1,  name:'iPhone 15 Pro',        cat:'phone',     price:45999, oldPrice:49999, icon:'📱', desc:'A17 Pro, 48 МП, 256 ГБ, USB-C' },
+  { id:2,  name:'Samsung Galaxy S24',   cat:'phone',     price:38500, oldPrice:null,  icon:'📱', desc:'Snapdragon 8 Gen 3, AMOLED 6.2"' },
+  { id:3,  name:'MacBook Air M3',       cat:'laptop',    price:62000, oldPrice:68000, icon:'💻', desc:'Apple M3, 16 ГБ RAM, 512 ГБ SSD' },
+  { id:4,  name:'Dell XPS 15',          cat:'laptop',    price:54000, oldPrice:null,  icon:'💻', desc:'Intel i9, RTX 4060, 32 ГБ RAM' },
+  { id:5,  name:'iPad Air M2',          cat:'tablet',    price:29000, oldPrice:32000, icon:'📟', desc:'Apple M2, 11", 256 ГБ' },
+  { id:6,  name:'Samsung Tab S9',       cat:'tablet',    price:26500, oldPrice:null,  icon:'📟', desc:'Snapdragon 8 Gen 2, AMOLED 11"' },
+  { id:7,  name:'AirPods Pro 2',        cat:'audio',     price:9800,  oldPrice:11000, icon:'🎧', desc:'Active Noise Cancellation, USB-C' },
+  { id:8,  name:'Sony WH-1000XM5',      cat:'audio',     price:12500, oldPrice:null,  icon:'🎧', desc:'Бездротові, ANC, 30 год роботи' },
+  { id:9,  name:'Apple Watch Series 9', cat:'accessory', price:18000, oldPrice:20000, icon:'⌚', desc:'GPS, 45mm, Always-On Display' },
+  { id:10, name:'Xiaomi Mi Band 8',     cat:'accessory', price:2200,  oldPrice:null,  icon:'⌚', desc:'AMOLED, 16 днів роботи, GPS' },
+  { id:11, name:'Google Pixel 8',       cat:'phone',     price:32000, oldPrice:35000, icon:'📱', desc:'Tensor G3, 50 МП, 7 років оновлень' },
+  { id:12, name:'ASUS ROG Phone 8',     cat:'phone',     price:41000, oldPrice:null,  icon:'📱', desc:'Snapdragon 8 Gen 3, 6000 мАг' },
+];
+
+// App state
+let cart = [];
+let wishlist = [];
+let currentUser = null;
+let registeredUsers = [];
+let currentFilter = 'all';
+let appliedPromo = null;
+
+// Valid promo codes
+const PROMO_CODES = {
+  'STUDENT10': 10,
+  'TECHNO20':  20,
+  'QA2025':    15,
+};
+
+// ── PAGES ─────────────────────────────────────────────────────
+function showPage(name, el) {
+  document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll('.nav-inner a').forEach(a => a.classList.remove('active'));
+  if (el) el.classList.add('active');
+  if (name === 'checkout') renderOrderSummary();
+  if (name === 'wishlist') renderWishlist();
+  if (name === 'profile') renderProfile();
+}
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────
+function renderProducts(container, products) {
+  container.innerHTML = products.map(p => `
+    <div class="product-card" onclick="openProductDetail(${p.id})">
+      <div class="product-img">${p.icon}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div>
+          <span class="product-price">${formatPrice(p.price)}</span>
+          ${p.oldPrice ? `<span class="product-old-price">${formatPrice(p.oldPrice)}</span>` : ''}
+        </div>
+        <div class="product-actions">
+          <button class="btn-cart" onclick="event.stopPropagation();addToCart(${p.id})">В кошик</button>
+          <button class="btn-wish" onclick="event.stopPropagation();addToWishlist(${p.id})">♡</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function formatPrice(n) {
+  return n.toLocaleString('uk-UA') + ' ₴';
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+function init() {
+  renderProducts(document.getElementById('featuredGrid'), PRODUCTS.slice(0, 4));
+  renderProducts(document.getElementById('catalogGrid'), PRODUCTS);
+  updateCartBadge();
+}
+
+// ── CART ──────────────────────────────────────────────────────
+function addToCart(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    cart.push({ ...product, qty: 1 });
+  }
+  updateCartBadge();
+  // BUG-01 (Minor/GUI): Toast message says "доданo" without the product name
+  showToast('Товар додано до кошика', 'success');
+  renderCartBody();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartBadge();
+  renderCartBody();
+  renderOrderSummary();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  // BUG-02 (Average): Cart total doesn't update when quantity changes — need to call renderCartBody
+  renderCartBody();
+  renderOrderSummary();
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartBadge').textContent = total;
+}
+
+function cartTotal() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  if (appliedPromo) {
+    return Math.round(subtotal * (1 - appliedPromo / 100));
+  }
+  return subtotal;
+}
+
+function renderCartBody() {
+  const body = document.getElementById('cartBody');
+  if (cart.length === 0) {
+    body.innerHTML = '<div class="empty-cart"><div class="empty-icon">🛒</div><p>Кошик порожній</p></div>';
+    document.getElementById('cartTotal').textContent = '0 ₴';
+    return;
+  }
+  body.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-icon">${item.icon}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${formatPrice(item.price)}</div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-display">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${item.id})">✕ Видалити</button>
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('cartTotal').textContent = formatPrice(cartTotal());
+}
+
+function openCart() {
+  renderCartBody();
+  document.getElementById('cartSidebar').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+}
+function closeCart() {
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+}
+
+// BUG-03 (Minor): Promo code validation in cart is case-sensitive
+// "student10" won't work, only "STUDENT10"
+function applyCartPromo() {
+  const code = document.getElementById('cartPromo').value.trim();
+  const msg  = document.getElementById('cartPromoMsg');
+  if (PROMO_CODES[code]) {
+    appliedPromo = PROMO_CODES[code];
+    msg.className = 'promo-msg promo-ok';
+    msg.textContent = `✓ Знижка ${appliedPromo}% застосована!`;
+    renderCartBody();
+  } else {
+    msg.className = 'promo-msg promo-err';
+    msg.textContent = '✗ Невірний промокод';
+  }
+}
+
+function goCheckout() {
+  closeCart();
+  showPage('checkout');
+}
+
+// ── WISHLIST ──────────────────────────────────────────────────
+function addToWishlist(id) {
+  const product = PRODUCTS.find(p => p.id === id);
+  if (!product) return;
+  // BUG-04 (Minor): Duplicate products can be added to wishlist — no check for existing
+  wishlist.push(product);
+  updateWishBadge();
+  showToast(`"${product.name}" додано до списку бажань`, 'info');
+  renderWishlist();
+}
+
+function removeFromWishlist(idx) {
+  wishlist.splice(idx, 1);
+  updateWishBadge();
+  renderWishlist();
+}
+
+function updateWishBadge() {
+  const badge = document.getElementById('wishBadge');
+  if (wishlist.length > 0) {
+    badge.style.display = 'flex';
+    badge.textContent = wishlist.length;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function moveWishToCart(idx) {
+  addToCart(wishlist[idx].id);
+  removeFromWishlist(idx);
+}
+
+function renderWishlist() {
+  const c = document.getElementById('wishlistContainer');
+  if (wishlist.length === 0) {
+    c.innerHTML = '<p style="color:var(--muted)">Ваш список бажань порожній. Додайте товари за допомогою кнопки ♡.</p>';
+    return;
+  }
+  c.innerHTML = '<div class="wishlist-grid">' + wishlist.map((item, i) => `
+    <div class="wishlist-item">
+      <div class="wishlist-item-icon">${item.icon}</div>
+      <div class="wishlist-item-info">
+        <div class="wishlist-item-name">${item.name}</div>
+        <div class="wishlist-item-price">${formatPrice(item.price)}</div>
+        <button class="btn-cart" style="margin-top:8px;padding:6px;font-size:.75rem;width:100%" onclick="moveWishToCart(${i})">В кошик</button>
+      </div>
+      <button class="wishlist-remove" onclick="removeFromWishlist(${i})">✕</button>
+    </div>
+  `).join('') + '</div>';
+}
+
+// ── SEARCH ────────────────────────────────────────────────────
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const section = document.getElementById('searchResultsSection');
+  const header  = document.getElementById('searchResultsHeader');
+  const list    = document.getElementById('searchResultsList');
+
+  if (!q) {
+    section.classList.remove('show');
+    return;
+  }
+
+  // BUG-05 (Average): Search is case-sensitive — "iphone" finds nothing, "iPhone" finds results
+  const results = PRODUCTS.filter(p =>
+    p.name.includes(q) || p.desc.includes(q)
+  );
+
+  section.classList.add('show');
+  // BUG-06 (Minor/GUI): Header shows "знайдено N результатів" but doesn't use correct Ukrainian plural
+  header.textContent = `Знайдено ${results.length} результатів за запитом "${q}"`;
+
+  if (results.length === 0) {
+    list.innerHTML = '<div class="no-results">😔 Нічого не знайдено. Спробуйте змінити запит.</div>';
+    return;
+  }
+  list.innerHTML = results.map(p => `
+    <div class="search-result-item" onclick="addToCart(${p.id})">
+      <div class="search-result-icon">${p.icon}</div>
+      <div>
+        <div class="search-result-name">${p.name}</div>
+        <div class="search-result-price">${formatPrice(p.price)}</div>
+      </div>
+    </div>
+  `).join('');
+
+  // Navigate to home to show results
+  showPage('home');
+}
+
+// Enter key in search
+document.getElementById('searchInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doSearch();
+});
+
+// ── FILTER & SORT ─────────────────────────────────────────────
+function filterProducts(cat, btn) {
+  currentFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilterAndSort();
+}
+
+function sortProducts() {
+  applyFilterAndSort();
+}
+
+function applyFilterAndSort() {
+  let filtered = currentFilter === 'all'
+    ? [...PRODUCTS]
+    : PRODUCTS.filter(p => p.cat === currentFilter);
+
+  const sortVal = document.getElementById('sortSelect').value;
+  if (sortVal === 'price-asc') filtered.sort((a,b) => a.price - b.price);
+  // BUG-07 (Average): Sort by "Ціна від високої" does NOT work — wrong comparison
+  if (sortVal === 'price-desc') filtered.sort((a,b) => a.price - b.price); // should be b.price - a.price
+  if (sortVal === 'name') filtered.sort((a,b) => a.name.localeCompare(b.name));
+
+  renderProducts(document.getElementById('catalogGrid'), filtered);
+}
+
+// ── MODAL ─────────────────────────────────────────────────────
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+function closeModalOutside(e, id) {
+  if (e.target === document.getElementById(id)) closeModal(id);
+}
+
+function switchTab(tab) {
+  document.getElementById('loginForm').style.display    = tab==='login'    ? 'block' : 'none';
+  document.getElementById('registerForm').style.display = tab==='register' ? 'block' : 'none';
+  document.querySelectorAll('.modal-tab').forEach((t,i) => {
+    t.classList.toggle('active', (i===0 && tab==='login') || (i===1 && tab==='register'));
+  });
+  clearErrors();
+}
+
+function clearErrors() {
+  document.querySelectorAll('.field-error').forEach(el => el.style.display = 'none');
+  document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+}
+
+// ── AUTH — LOGIN ──────────────────────────────────────────────
+function doLogin() {
+  clearErrors();
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPassword').value;
+  let valid = true;
+
+  // BUG-08 (Average): Email validation accepts emails without dot in domain (user@mail is valid here)
+  if (!email || !email.includes('@')) {
+    showError('loginEmail', 'loginEmailErr');
+    valid = false;
+  }
+  if (!pass || pass.length < 6) {
+    showError('loginPassword', 'loginPassErr');
+    valid = false;
+  }
+  if (!valid) return;
+
+  const user = registeredUsers.find(u => u.email === email && u.pass === pass);
+  if (user) {
+    currentUser = user;
+    closeModal('authModal');
+    document.getElementById('authBtn').textContent = user.name;
+    showToast(`Вітаємо, ${user.name}!`, 'success');
+    renderProfile();
+  } else {
+    // BUG-09 (Minor): Login error message doesn't clarify whether email or password is wrong
+    showToast('Невірний логін або пароль', 'error');
+  }
+}
+
+// ── AUTH — REGISTER ───────────────────────────────────────────
+function doRegister() {
+  clearErrors();
+  const name    = document.getElementById('regName').value.trim();
+  const surname = document.getElementById('regSurname').value.trim();
+  const email   = document.getElementById('regEmail').value.trim();
+  const birth   = document.getElementById('regBirth').value;
+  const pass    = document.getElementById('regPass').value;
+  const confirm = document.getElementById('regPassConfirm').value;
+  const agree   = document.getElementById('agreeTerms').checked;
+  let valid = true;
+
+  if (!name)    { showError('regName', 'regNameErr');       valid = false; }
+  if (!surname) { showError('regSurname', 'regSurnameErr'); valid = false; }
+
+  // BUG-10 (Average): Email validation — allows registration with email that already exists
+  if (!email || !email.includes('@') || !email.includes('.')) {
+    showError('regEmail', 'regEmailErr'); valid = false;
+  }
+
+  // BUG-11 (Average): Date of birth — allows future dates (born in 2090)
+  if (birth) {
+    const d = new Date(birth);
+    if (isNaN(d.getTime())) { showError('regBirth', 'regBirthErr'); valid = false; }
+    // Missing: no check that date is in the past and user is at least 14 years old
+  }
+
+  if (!pass || pass.length < 8) {
+    showError('regPass', 'regPassErr'); valid = false;
+  }
+  // BUG-12 (Major): Password confirmation check is missing — both passwords not compared
+  // if (pass !== confirm) { showError('regPassConfirm', 'regConfirmErr'); valid = false; }
+
+  if (!agree) {
+    document.getElementById('agreeErr').style.display = 'block'; valid = false;
+  }
+
+  if (!valid) return;
+
+  registeredUsers.push({ name, surname, email, pass, birth, phone: document.getElementById('regPhone').value });
+  document.getElementById('regFormBody').style.display = 'none';
+  document.getElementById('regSuccess').style.display  = 'block';
+  setTimeout(() => {
+    switchTab('login');
+    document.getElementById('regFormBody').style.display = 'block';
+    document.getElementById('regSuccess').style.display  = 'none';
+    document.getElementById('loginEmail').value = email;
+  }, 2000);
+}
+
+function checkPassStrength() {
+  const pass = document.getElementById('regPass').value;
+  const el   = document.getElementById('passStrength');
+  if (!pass) { el.textContent = ''; return; }
+  if (pass.length < 6)       { el.style.color = 'var(--error)';   el.textContent = 'Слабкий пароль'; }
+  else if (pass.length < 10) { el.style.color = 'var(--warning)'; el.textContent = 'Середній пароль'; }
+  else                       { el.style.color = 'var(--success)'; el.textContent = 'Надійний пароль'; }
+}
+
+function showError(inputId, errId) {
+  document.getElementById(inputId).classList.add('input-error');
+  document.getElementById(errId).style.display = 'block';
+}
+
+// ── CHECKOUT ──────────────────────────────────────────────────
+function renderOrderSummary() {
+  const el = document.getElementById('orderSummary');
+  if (!el) return;
+  if (cart.length === 0) {
+    el.innerHTML = '<p style="color:var(--muted);font-size:.875rem">Кошик порожній</p>';
+    return;
+  }
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  let html = cart.map(i => `
+    <div class="order-summary-item">
+      <span>${i.icon} ${i.name} × ${i.qty}</span>
+      <span>${formatPrice(i.price * i.qty)}</span>
+    </div>
+  `).join('');
+
+  let deliveryCost = 0;
+  const dm = document.getElementById('deliveryMethod');
+  if (dm && dm.value === 'nova') deliveryCost = 80;
+  if (dm && dm.value === 'ukr')  deliveryCost = 50;
+
+  if (deliveryCost > 0) {
+    html += `<div class="order-summary-item"><span>Доставка</span><span>${formatPrice(deliveryCost)}</span></div>`;
+  }
+
+  if (appliedPromo) {
+    const disc = Math.round(subtotal * appliedPromo / 100);
+    html += `<div class="order-summary-item" style="color:var(--success)">
+      <span>Знижка ${appliedPromo}%</span><span>−${formatPrice(disc)}</span>
+    </div>`;
+  }
+
+  // BUG-13 (Major): Checkout total doesn't include delivery cost
+  const total = cartTotal(); // Missing: + deliveryCost
+  html += `<div class="order-summary-item"><span>До оплати:</span><span>${formatPrice(total)}</span></div>`;
+
+  el.innerHTML = html;
+}
+
+function updateDelivery() {
+  renderOrderSummary();
+}
+
+function applyPromo() {
+  const code = document.getElementById('promoInput').value.trim();
+  const msg  = document.getElementById('promoMsg');
+  if (PROMO_CODES[code]) {
+    appliedPromo = PROMO_CODES[code];
+    msg.className = 'promo-msg promo-ok';
+    msg.textContent = `✓ Знижку ${appliedPromo}% застосовано!`;
+    renderOrderSummary();
+  } else {
+    msg.className = 'promo-msg promo-err';
+    msg.textContent = '✗ Невірний промокод';
+  }
+}
+
+function placeOrder() {
+  if (cart.length === 0) {
+    showToast('Кошик порожній!', 'error'); return;
+  }
+  const name  = document.getElementById('checkoutName').value.trim();
+  const phone = document.getElementById('checkoutPhone').value.trim();
+  const email = document.getElementById('checkoutEmail').value.trim();
+
+  // BUG-14 (Critical): Order can be placed without filling required fields — no validation
+  // if (!name || !phone || !email) { showToast('Заповніть усі обов\'язкові поля', 'error'); return; }
+
+  const orderNum = Math.floor(Math.random() * 900000) + 100000;
+  showToast(`✅ Замовлення №${orderNum} оформлено! Дякуємо!`, 'success');
+  cart = [];
+  appliedPromo = null;
+  updateCartBadge();
+  renderOrderSummary();
+  showPage('home');
+}
+
+// ── PROFILE ───────────────────────────────────────────────────
+function renderProfile() {
+  const c = document.getElementById('profileContent');
+  if (!currentUser) {
+    c.innerHTML = '<p style="color:var(--muted)">Щоб переглянути профіль, <a href="#" onclick="openModal(\'authModal\')">увійдіть</a> або <a href="#" onclick="openModal(\'authModal\')">зареєструйтеся</a>.</p>';
+    return;
+  }
+  // BUG-15 (Minor): Profile shows "undefined" for phone if it wasn't filled during registration
+  c.innerHTML = `
+    <div class="profile-box">
+      <h3>Особисті дані</h3>
+      <div class="profile-field"><span>Ім'я та прізвище</span><span>${currentUser.name} ${currentUser.surname}</span></div>
+      <div class="profile-field"><span>Email</span><span>${currentUser.email}</span></div>
+      <div class="profile-field"><span>Телефон</span><span>${currentUser.phone}</span></div>
+      <div class="profile-field"><span>Дата народження</span><span>${currentUser.birth || '—'}</span></div>
+    </div>
+    <div class="profile-box">
+      <h3>Статистика</h3>
+      <div class="profile-field"><span>Замовлень</span><span>0</span></div>
+      <div class="profile-field"><span>У кошику</span><span>${cart.length} товар(ів)</span></div>
+      <div class="profile-field"><span>У бажаному</span><span>${wishlist.length} товар(ів)</span></div>
+    </div>
+    <button class="btn-primary" style="margin-top:8px" onclick="logout()">Вийти</button>
+  `;
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('authBtn').textContent = 'Увійти';
+  showToast('Ви вийшли з акаунту', 'info');
+  renderProfile();
+}
+
+// ── PRODUCT DETAIL ────────────────────────────────────────────
+function openProductDetail(id) {
+  const p = PRODUCTS.find(pr => pr.id === id);
+  if (!p) return;
+  // Simple alert as product page (for demo)
+  const inWish = wishlist.some(w => w.id === id);
+  showToast(`${p.icon} ${p.name} — ${formatPrice(p.price)}`, 'info');
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg, type='info') {
+  const area  = document.getElementById('toastArea');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.innerHTML = `<span>${type==='success'?'✅':type==='error'?'❌':'ℹ️'}</span> ${msg}`;
+  area.appendChild(toast);
+  setTimeout(() => toast.remove(), 3500);
+}
+
+// ── START ─────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
